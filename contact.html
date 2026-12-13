@@ -444,6 +444,9 @@ section{position:relative}
 .chk input:checked+span{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
 .form-card .btn{width:100%;justify-content:center;margin-top:8px}
 .disclaimer{font-size:12px;color:var(--muted-2);text-align:center;margin-top:18px;line-height:1.5}
+.optin{display:flex;align-items:flex-start;gap:10px;margin:4px 0 16px;font-size:13px;line-height:1.5;color:var(--muted);cursor:pointer}
+.optin input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.optin input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .form-success{display:none;text-align:center;padding:30px 10px}
 .form-success.show{display:block;animation:fade .5s forwards}
 .form-success .check{width:66px;height:66px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 22px;font-size:30px;color:var(--gold-bright)}
@@ -850,6 +853,7 @@ section[id]{scroll-margin-top:170px}
               <label class="chk"><input type="checkbox" name="service"><span>Commercial</span></label>
             </div>
             <div class="field full" style="margin-bottom:8px"><label>Additional Details</label><textarea name="details" placeholder="Tell us about your project..."></textarea></div>
+            <label class="optin"><input type="checkbox" name="email_promos_opt_in" id="promoOptIn" value="Yes"><span>Yes, email me Masters Window Tinting offers and promotions. You can unsubscribe anytime.</span></label>
             <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Request Appointment →</button>
             <p class="disclaimer">We confirm all appointments within 1 hour during business hours. No pricing online — all quotes are customized.</p>
             <p class="form-error" id="formError" role="alert" aria-live="polite" style="display:none;color:#ff6b6b;font-size:13px;text-align:center;margin-top:12px;">Something went wrong sending your request. Please try again, or call <a href="tel:6312264300" style="color:#ff6b6b;text-decoration:underline;">631-226-4300</a>.</p>
@@ -987,6 +991,7 @@ document.getElementById('quoteForm').addEventListener('submit',function(e){
   var services = [];
   form.querySelectorAll('.chk input:checked').forEach(function(cb){ services.push(cb.nextElementSibling.textContent.trim()); });
   if(services.length) data.set('services', services.join(', '));
+  data.set('email_promos_opt_in', document.getElementById('promoOptIn').checked ? 'Yes' : 'No');
   errBox.style.display='none';
   btn.disabled=true;
   btn.textContent='Sending…';
