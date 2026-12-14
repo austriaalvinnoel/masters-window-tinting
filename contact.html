@@ -994,7 +994,7 @@ document.getElementById('quoteForm').addEventListener('submit',function(e){
   data.set('email_promos_opt_in', document.getElementById('promoOptIn').checked ? 'Yes' : 'No');
   // Copy the lead to the Leads CRM Google Sheet. Fire and forget: it never blocks Formspree or the success message.
   try {
-    fetch('https://script.google.com/macros/s/AKfycby-WGoo6kGc5UeSvuSSoqCATHnL1l-1veAUjnUgnP0h93cAXutWQdYQ6-TBjXTlSP_m/exec', {method:'POST', mode:'no-cors', body:new URLSearchParams(data)}).catch(function(){});
+    fetch('https://script.google.com/macros/s/AKfycbzxcFfKas2qfCp5nXwLzaxpCAT8XsmESP4O22spRv-EF6vr4Wcb-81_1CH4Dc8AzBTb/exec', {method:'POST', mode:'no-cors', body:new URLSearchParams(data)}).catch(function(){});
   } catch(err) {}
   errBox.style.display='none';
   btn.disabled=true;
